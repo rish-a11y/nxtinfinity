@@ -109,6 +109,11 @@ section[id] { scroll-margin-top: 18px; }
 .tier-card h3 { margin-top: 9px; font-size: clamp(30px, 3.2vw, 43px); letter-spacing: -.065em; line-height: 1.1; }
 .tier-summary { min-height: 3.4em; color: var(--muted); margin-top: 12px; }
 .tier-price { color: var(--accent); font-size: 15px; margin-top: 17px; }
+.partnership-currency:not([hidden]) { display: flex; flex-wrap: wrap; align-items: start; gap: 10px 16px; margin-bottom: 20px; color: var(--muted); font-size: 14px; }
+.partnership-currency label { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
+.partnership-currency select { width: 100%; min-height: 44px; padding-inline: 10px; border: 1px solid var(--control-border); border-radius: 2px; background: var(--color-paper); color: var(--ink); }
+.partnership-currency-note { flex-basis: 100%; font-size: 13px; }
+.page-intro .partnership-currency { margin-top: 20px; margin-bottom: 0; }
 .tier-card ul { list-style: none; padding: 0; margin-block: 25px 27px; font-size: 14px; }
 .tier-card li { border-top: 1px solid var(--line); padding: 10px 0 10px 17px; position: relative; }
 .tier-card li::before { content: ''; position: absolute; left: 0; top: 19px; width: 5px; height: 1px; background: var(--accent); }
