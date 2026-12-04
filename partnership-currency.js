@@ -74,30 +74,22 @@ function initialMarket() {
 
 function startPricing() {
   const controlsSelector = '[data-partnership-currency-controls]';
-  const marketSelector = 'select[data-partnership-market-picker]';
   const currencySelector = 'select[data-partnership-currency-picker]';
   const storageKey = 'nxt-infinity-billing-market';
-  const countryNames = new Intl.DisplayNames(['en-GB'], { type: 'region' });
-  const marketOptions = [...new Set([...higherMarkets, ...standardMarkets])]
-    .map((country) => [country, country === 'HK' ? 'Hong Kong' : countryNames.of(country)])
-    .sort((left, right) => left[1].localeCompare(right[1], 'en-GB'));
+  const market = retainerMarket(initialMarket()) || retainerMarket('US');
 
-  let country = initialMarket();
   let displayCurrency = '';
   let reference = freshRates(fallbackRates);
   let rateRequest;
-  let ratesPending = false;
 
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved?.country === '' || saved?.country === 'other' || retainerMarket(saved?.country)) country = saved.country;
     if (currencies.includes(saved?.currency)) displayCurrency = saved.currency;
   } catch {
-    // Billing-market selection also works without persistent storage.
+    // Currency selection also works without persistent storage.
   }
 
   function refreshRates() {
-    ratesPending = true;
     rateRequest = fetch(rateUrl, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(5000) })
       .then((response) => response.ok ? response.json() : null)
       .then((rows) => {
@@ -105,76 +97,51 @@ function startPricing() {
         if (latest && (!reference || latest.date >= reference.date)) reference = latest;
       })
       .catch(() => {})
-      .finally(() => {
-        ratesPending = false;
-        renderPricing();
-      });
+      .finally(renderPricing);
   }
 
   function renderPricing() {
     const controls = [...document.querySelectorAll(controlsSelector)];
     if (!controls.length) return;
 
-    const market = retainerMarket(country);
-    const currency = displayCurrency || market?.currency || 'USD';
+    const currency = displayCurrency || market.currency;
     const availableRates = freshRates(reference);
-    const usesPegOnly = market?.base === 'USD' && currency === 'AED';
-    const wantsConversion = market && currency !== market.base;
+    const usesPegOnly = market.base === 'USD' && currency === 'AED';
+    const wantsConversion = currency !== market.base;
     if (wantsConversion && !usesPegOnly && !rateRequest) refreshRates();
 
-    const rate = market ? retainerRate(market.base, currency, availableRates) : null;
-    const converted = wantsConversion && Number.isFinite(rate);
-    const shownCurrency = converted ? currency : market?.base;
-    const schedule = market?.base === 'USD' ? 'High-income market retainer.' : 'Standard retainer.';
-    let note = 'Choose your billing country or market to see the monthly retainer.';
-    if (country === 'other') note = 'Request an assessment for pricing in your billing market.';
-    if (market) {
-      const estimate = usesPegOnly ? 'Indicative conversion using the USD/AED peg.' : `Indicative conversion using ECB reference rates dated ${availableRates?.date}.`;
-      const fallback = ratesPending ? `Conversion pending. Showing ${market.base} base rates.` : `Conversion unavailable. Showing ${market.base} base rates.`;
-      const conversionNote = converted ? estimate : wantsConversion ? fallback : '';
-      note = [schedule, conversionNote, 'Final quote depends on scope and billing market.'].filter(Boolean).join(' ');
-    }
+    const rate = retainerRate(market.base, currency, availableRates);
+    const shownCurrency = rate === null ? market.base : currency;
+    const scopeNote = 'Indicative monthly pricing. Final pricing depends on scope.';
+    const note = shownCurrency === currency ? scopeNote : `Pricing shown in ${shownCurrency}. ${scopeNote}`;
 
     for (const panel of controls) {
-      const marketPicker = panel.querySelector(marketSelector);
       const currencyPicker = panel.querySelector(currencySelector);
-      if (marketPicker.options.length === 1) {
-        marketPicker.add(new Option('Other / unlisted market', 'other'));
-        for (const [value, label] of marketOptions) marketPicker.add(new Option(label, value));
+      if (!currencyPicker.options.length) {
         for (const code of currencies) currencyPicker.add(new Option(code, code));
       }
-      marketPicker.value = country;
       currencyPicker.value = currency;
-      currencyPicker.disabled = !market;
       panel.querySelector('[data-partnership-currency-note]').textContent = note;
       panel.hidden = false;
     }
 
+    const formatter = new Intl.NumberFormat(shownCurrency === 'INR' ? 'en-IN' : 'en-GB', {
+      style: 'currency', currency: shownCurrency, currencyDisplay: 'code', maximumFractionDigits: 0,
+    });
     for (const price of document.querySelectorAll('[data-partnership-rate]')) {
-      price.hidden = !market;
-      if (!market) continue;
-      const formatter = new Intl.NumberFormat(shownCurrency === 'INR' ? 'en-IN' : 'en-GB', {
-        style: 'currency', currency: shownCurrency, currencyDisplay: 'code', maximumFractionDigits: 0,
-      });
-      const amount = Number(price.dataset[market.base.toLowerCase()]) * (converted ? rate : 1);
-      price.querySelector('[data-partnership-amount]').textContent = `${converted ? '≈ ' : ''}${formatter.format(amount)}`;
+      const amount = Number(price.dataset[market.base.toLowerCase()]) * (rate ?? 1);
+      price.querySelector('[data-partnership-amount]').textContent = formatter.format(amount);
+      price.hidden = false;
     }
   }
 
   document.addEventListener('change', (event) => {
     const picker = event.target;
-    if (!(picker instanceof HTMLSelectElement)) return;
-    if (picker.matches(marketSelector)) {
-      country = picker.value;
-      displayCurrency = '';
-    } else if (picker.matches(currencySelector) && currencies.includes(picker.value)) {
-      displayCurrency = picker.value;
-    } else {
-      return;
-    }
+    if (!(picker instanceof HTMLSelectElement) || !picker.matches(currencySelector) || !currencies.includes(picker.value)) return;
+    displayCurrency = picker.value;
 
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ country, currency: displayCurrency }));
+      localStorage.setItem(storageKey, JSON.stringify({ currency: displayCurrency }));
     } catch {
       // The choice is still available for the current page.
     }
