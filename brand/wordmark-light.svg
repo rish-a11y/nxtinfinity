@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="NXT Infinity">
+  <path fill="#faf9f6" d="M0 47V5h9l25 27V5h9v42h-9L9 20v27zM48 5h12l12 14L84 5h12L78 26l18 21H84L72 33 60 47H48l18-21zM99 5h40v9h-15v33h-10V14H99z"/>
+  <path fill="#faf9f6" d="M156 0h8l-25 52h-8z"/>
+  <path d="M189 26c-6.1-7.4-10.3-10.3-15-10.3a10.3 10.3 0 1 0 0 20.6c4.7 0 8.9-2.9 15-10.3s10.3-10.3 15-10.3a10.3 10.3 0 1 1 0 20.6c-4.7 0-8.9-2.9-15-10.3Z" fill="none" stroke="#faf9f6" stroke-width="7.5"/>
+</svg>
