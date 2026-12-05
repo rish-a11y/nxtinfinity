@@ -116,10 +116,7 @@ section[id] { scroll-margin-top: 18px; }
 .tier-price:not([hidden]) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: var(--ink); margin-block: 17px 5px; line-height: 1.15; }
 .tier-price-amount { font-size: clamp(25px, 3vw, 38px); font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .tier-price-prefix, .tier-price-period { color: var(--muted); font-size: 13px; font-weight: 500; }
-.partnership-pricing-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 16px; color: var(--muted); font-size: 13px; }
-.partnership-market-field:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); font-weight: 550; }
-.partnership-market-field select { min-height: 42px; padding-inline: 10px; border: 1px solid var(--control-border); border-radius: 2px; background: var(--color-paper); color: var(--ink); }
-.page-intro .partnership-pricing-options { margin: 12px 0 0; }
+.tier-price[data-quoted-market] :is(.tier-price-prefix, .tier-price-period) { display: none; }
 .tier-card ul { list-style: none; padding: 12px 0 0; border-top: 1px solid var(--line); margin-block: 17px 24px; font-size: 14px; line-height: 1.45; }
 .tier-card li { padding: 6px 0 6px 14px; position: relative; }
 .tier-card li::before { content: ''; position: absolute; left: 0; top: 15px; width: 5px; height: 1px; background: var(--accent); }
