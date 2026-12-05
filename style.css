@@ -145,6 +145,7 @@ section[id] { scroll-margin-top: 18px; }
 .capability-list details[open] .capability-icon::after { visibility: hidden; }
 .capability-list details p { padding: 0 23px 18px 49px; max-width: 55ch; color: var(--muted); }
 
+.assessment-section { padding-bottom: clamp(32px, 5vw, 76px); }
 .assessment-grid { display: grid; grid-template-columns: 1.05fr 1fr; }
 .assessment-image { position: relative; overflow: hidden; isolation: isolate; min-height: 360px; background: var(--color-stone); }
 .assessment-image img { object-fit: cover; filter: grayscale(1) contrast(.88); }
