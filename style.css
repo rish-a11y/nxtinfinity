@@ -116,11 +116,10 @@ section[id] { scroll-margin-top: 18px; }
 .tier-price:not([hidden]) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; color: var(--ink); margin-block: 17px 5px; line-height: 1.15; }
 .tier-price-amount { font-size: clamp(25px, 3vw, 38px); font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .tier-price-prefix, .tier-price-period { color: var(--muted); font-size: 13px; font-weight: 500; }
-.partnership-pricing-options:not([hidden]) { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 24px; margin-top: 16px; color: var(--muted); font-size: 13px; }
-.partnership-currency summary { text-underline-offset: 3px; text-decoration: underline; cursor: pointer; }
-.partnership-currency-field { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.partnership-currency select { min-height: 42px; padding-inline: 10px; border: 1px solid var(--control-border); border-radius: 2px; background: var(--color-paper); color: var(--ink); }
-.page-intro .partnership-pricing-options { justify-content: start; }
+.partnership-pricing-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 16px; color: var(--muted); font-size: 13px; }
+.partnership-market-field:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); font-weight: 550; }
+.partnership-market-field select { min-height: 42px; padding-inline: 10px; border: 1px solid var(--control-border); border-radius: 2px; background: var(--color-paper); color: var(--ink); }
+.page-intro .partnership-pricing-options { margin: 12px 0 0; }
 .tier-card ul { list-style: none; padding: 12px 0 0; border-top: 1px solid var(--line); margin-block: 17px 24px; font-size: 14px; line-height: 1.45; }
 .tier-card li { padding: 6px 0 6px 14px; position: relative; }
 .tier-card li::before { content: ''; position: absolute; left: 0; top: 15px; width: 5px; height: 1px; background: var(--accent); }
@@ -229,9 +228,11 @@ section[id] { scroll-margin-top: 18px; }
 .detail-grid section, .assessment-areas section { padding: clamp(20px, 3vw, 35px); background: var(--color-limestone); border-top: 1px solid var(--line); }
 .detail-grid + a { margin-top: 22px; }
 .detail-grid p, .assessment-areas p, .case-row p, .legal-content p { color: var(--muted); }
+.detail-grid p + p { margin-top: 12px; }
 .detail-list { padding-left: 19px; display: grid; gap: 8px; }
 .detail-list li::marker { color: var(--accent); }
 .assessment-areas { margin-top: 20px; }
+.assessment-scope { margin-top: clamp(28px, 5vw, 62px); }
 .case-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; padding-block: 24px; border-bottom: 1px solid var(--line); }
 .case-row h2 { margin: 0; }
 .case-row p { max-width: 65ch; }
