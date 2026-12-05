@@ -106,14 +106,6 @@ section[id] { scroll-margin-top: 18px; }
 .comparison-method p { margin-top: 8px; }
 .comparison-salary, .comparison-breakdown a, .comparison-method a, .comparison-method summary { text-decoration: underline; text-underline-offset: 3px; }
 
-.leadership-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 8vw, 120px); align-items: start; }
-.leadership-grid > div:first-child > .text-link { margin-top: 25px; }
-.founder-card { border: 1px solid var(--line); padding: clamp(23px, 3vw, 43px); background: var(--color-limestone); }
-.founder-card .founder-label { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
-.founder-card h3 { text-wrap: initial; font-size: clamp(26px, 3.2vw, 43px); line-height: 1.05; margin-block: 26px 13px; letter-spacing: -.055em; }
-.founder-card > p:not(.label) { color: var(--muted); }
-.founder-card > a { margin-top: 15px; }
-
 .partnership-section { background: var(--color-limestone); border-block: 1px solid var(--line); }
 .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); }
 .tier-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px, 2.5vw, 34px); border: 1px solid var(--line); border-radius: 4px; background: var(--color-paper); }
@@ -136,7 +128,7 @@ section[id] { scroll-margin-top: 18px; }
 .tier-card .tier-link:hover { background: var(--color-limestone); }
 .tier-card--featured .tier-link { background: var(--color-charcoal); border-color: var(--color-charcoal); color: var(--color-paper); }
 .tier-card--featured .tier-link:hover { background: var(--accent); border-color: var(--accent); }
-.partnership-section .frame > .text-link, .experience-section .frame > .text-link { margin-top: 22px; }
+.partnership-section .frame > .text-link { margin-top: 22px; }
 
 .capabilities-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(24px, 7vw, 104px); }
 .capabilities-grid > div:first-child > p:last-child { margin-top: 23px; }
@@ -159,17 +151,19 @@ section[id] { scroll-margin-top: 18px; }
 .assessment-copy { background: var(--color-stone); padding: clamp(29px, 4.6vw, 68px); }
 .assessment-copy > p:not(.label) { color: var(--muted); max-width: 34ch; margin-block: 17px 24px; }
 
-.experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.experience-card { background: var(--color-limestone); border: 1px solid var(--line); display: block; }
-.experience-card:hover { border-color: var(--control-border); }
-.case-graphic { display: grid; place-items: center; aspect-ratio: 2.24; overflow: hidden; color: #757a72; background: var(--color-stone); }
-.case-graphic--2 { color: #656b64; background: #e2e4de; }
-.case-graphic svg { width: 100%; height: 100%; transition: transform .3s; }
-.experience-card:hover .case-graphic svg { transform: scale(1.02); }
-.case-content { position: relative; padding: clamp(19px, 2.8vw, 35px); padding-right: min(14vw, 70px); }
-.case-content h3 { margin-block: 10px 5px; font-size: clamp(25px, 3.2vw, 40px); letter-spacing: -.055em; line-height: 1.05; }
-.case-content > p:not(.label) { color: var(--muted); }
-.case-content svg { color: var(--accent); position: absolute; right: clamp(17px, 2vw, 30px); bottom: clamp(17px, 2vw, 30px); }
+.work-intro { margin-bottom: clamp(24px, 3vw, 36px); }
+.work-intro p { max-width: 58ch; margin-top: 15px; color: var(--muted); }
+.experience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.experience-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(19px, 2vw, 28px); background: var(--color-limestone); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 3px; }
+.experience-card h3 { font-size: clamp(22px, 2vw, 29px); font-weight: 650; line-height: 1.13; letter-spacing: -.04em; text-wrap: initial; }
+.work-card-field { margin-top: 7px; color: var(--accent); font-size: 13px; font-weight: 600; }
+.work-card-summary { margin-block: 15px 23px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.work-card-footer { display: flex; flex-direction: column; margin-top: auto; border-top: 1px solid var(--line); }
+.work-card-figures { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 14px 0 0; }
+.work-card-figures div { display: flex; flex-direction: column; gap: 3px; }
+.work-card-figures dt { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.work-card-figures dd { order: -1; margin: 0; color: var(--accent); font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -.035em; }
+.work-card-footer .text-link { align-self: start; margin-top: 8px; }
 
 .engagement-section { border-block: 1px solid var(--line); background: var(--color-stone); padding-block: clamp(40px, 5vw, 73px); }
 .engagement-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px clamp(28px, 7vw, 102px); align-items: end; }
@@ -273,7 +267,7 @@ section[id] { scroll-margin-top: 18px; }
   .hero-meta { min-height: 53px; font-size: 9px; letter-spacing: .08em; }
   .hero-meta > span { gap: 6px; }
   .meta-slash { margin-left: 0; }
-  .section-intro, .leadership-grid, .capabilities-grid, .engagement-grid, .connect-grid { grid-template-columns: 1fr; gap: 21px; }
+  .section-intro, .capabilities-grid, .engagement-grid, .connect-grid { grid-template-columns: 1fr; gap: 21px; }
   .desktop-break { display: none; }
   .section h2, .assessment-copy h2, .engagement-section h2 { text-wrap: initial; }
   .hero h1 { max-width: 15ch; }
@@ -282,7 +276,6 @@ section[id] { scroll-margin-top: 18px; }
   .tier-card ul { margin-block: 19px 11px; }
   .assessment-grid { grid-template-columns: 1fr; }
   .assessment-image { min-height: 185px; aspect-ratio: 2.2; }
-  .case-graphic { aspect-ratio: 1.75; }
   .assessment-copy { padding: 29px 24px 34px; }
   .footer-main { grid-template-columns: 1fr; }
   .footer-main nav { justify-content: start; }
@@ -292,6 +285,10 @@ section[id] { scroll-margin-top: 18px; }
 @media (max-width: 820px) {
   .tier-grid { grid-template-columns: 1fr; }
   .tier-audience, .tier-summary { min-height: 0; }
+}
+
+@media (max-width: 1050px) {
+  .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 475px) {
