@@ -1,0 +1,32 @@
+name: Storefront checks
+on:
+  push:
+    branches: [qa/shopify-search-20261212]
+permissions:
+  contents: read
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check mobile and desktop layouts
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          chromedriver --port=9515 >/tmp/browser.log 2>&1 &
+          sleep 2
+          python3 .github/check.py
+      - name: Inspect public responses
+        if: always()
+        run: |
+          for url in http://nxtinfinity.com/ https://www.nxtinfinity.com/ https://nxtinfinity.com/assessment https://nxtinfinity.com/robots.txt https://nxtinfinity.com/sitemap.xml https://nxtinfinity.com/unknown-page-seo-check/ $(find . -name index.html | sed -e 's|^\.|https://nxtinfinity.com|' -e 's|index.html$||'); do
+            echo "$url"
+            curl -sSL --max-time 10 -o /tmp/nxt-page -D /tmp/nxt-head -w '%{http_code} %{url_effective}\n' "$url" || continue
+            grep -Ei '^(HTTP/|x-robots-tag:|location:|content-type:)' /tmp/nxt-head || true
+            grep -Eo '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>|<title>[^<]*</title>' /tmp/nxt-page || true
+            case "$url" in
+              */robots.txt|*/sitemap.xml) head -c 950 /tmp/nxt-page ;;
+            esac
+          done
