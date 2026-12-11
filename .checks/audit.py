@@ -9,6 +9,7 @@ from threading import Thread
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree
 
+from html5lib import HTMLParser
 from playwright.sync_api import sync_playwright
 
 site, preview = map(Path, sys.argv[1:])
@@ -50,6 +51,7 @@ with sync_playwright() as pw:
         res = page.goto(local + path)
         assert res.status == 200 and res.url == local + path, path
         html = res.text()
+        HTMLParser(strict=True).parse(html)
         assert not re.search(r'[$£€₹]\s*\d|tier-price|data-market-price|519 products|1,501|500\+', html, re.I)
         assert page.locator("h1").count() == 1 and page.text_content("h1") in html
         assert page.locator("title").count() == 1
@@ -62,6 +64,7 @@ with sync_playwright() as pw:
         assert meta("og:url") == url and meta("og:image:alt") == meta("twitter:image:alt")
         assert meta("og:image") == meta("twitter:image") == origin + "/editorial/hero.webp"
         assert page.request.get(local + "/editorial/hero.webp").status == 200
+        assert meta("og:image:width") == "1672" and meta("og:image:height") == "941"
         titles.add(page.title())
         descriptions.add(meta("description"))
         schema = json.loads(page.locator('script[type="application/ld+json"]').text_content())
