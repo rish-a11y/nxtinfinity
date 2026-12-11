@@ -38,6 +38,11 @@ titles, descriptions, links, errors = set(), set(), {}, []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
     page = browser.new_page()
+    page.add_init_script("""window.events = [];
+        document.addEventListener('nxt:enquiry', e => window.events.push(e.detail));
+        document.addEventListener('click', e => {
+            if (e.target.closest('a[href^="mailto:"]')) e.preventDefault();
+        });""")
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     for path in sorted(paths):
@@ -95,7 +100,10 @@ with sync_playwright() as pw:
         if path in ("/", "/assessment/"):
             mail = unquote(page.locator("a[data-enquiry]").get_attribute("href"))
             assert mail == "mailto:rishabmano@gmail.com?subject=NXT Infinity " + ("enquiry" if path == "/" else "Commerce Assessment")
-        assert page.locator("img:not([width][height][alt])").count() == 0
+        for img in page.locator("img").all():
+            img.evaluate("img => { img.loading = 'eager'; return img.decode(); }")
+            assert img.get_attribute("alt") is not None
+            assert img.evaluate("img => img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')"), path
     assert len(titles) == len(descriptions) == len(paths)
     assert eligible <= links["/"]
     assert all("/" in links[p] for p in paths)
@@ -132,6 +140,9 @@ with sync_playwright() as pw:
             page.locator('a[href="#request"]').click()
             assert page.url.endswith("/assessment/#request")
             assert page.locator("a[data-enquiry]").is_visible()
+            page.locator("a[data-enquiry]").click()
+            assert page.evaluate("window.events") == [
+                {"action": a, "intent": "assessment", "path": "/assessment/"} for a in ["cta_click", "mailto_click"]]
             page.goto(local + "/")
             page.locator('a.work-card-link[href="experience/questyme/"]').click()
             assert page.url.endswith("/experience/questyme/")
@@ -139,6 +150,9 @@ with sync_playwright() as pw:
     page.locator('a[href="#connect"].button').click()
     assert page.url.endswith("/#connect")
     assert page.locator('a[data-enquiry="general"]').is_visible()
+    page.locator('a[data-enquiry="general"]').click()
+    assert page.evaluate("window.events") == [
+        {"action": a, "intent": "general", "path": "/"} for a in ["cta_click", "mailto_click"]]
     assert not errors, errors
     print("PASS: mobile menu, navigation, assessment request and case links, no failed browser responses")
     browser.close()
