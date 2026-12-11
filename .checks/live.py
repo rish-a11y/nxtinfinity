@@ -23,8 +23,7 @@ def probe(url):
         print(url, str(error))
 
 if __name__ == "__main__":
-    for path in ["", "assessment/", "partnerships/partnership/", "experience/questyme/",
-                 "robots.txt", "sitemap.xml", "assessment"]:
+    for path in ["","partnerships/","partnerships/advisory/","partnerships/partnership/","partnerships/ownership/","assessment/","experience/","experience/questyme/","experience/diamonds-by-johar/","experience/seven-yards/","experience/green-molecule/","privacy/","terms/","robots.txt","sitemap.xml","assessment"]:
         probe("https://nxtinfinity.com/" + path)
     probe("http://nxtinfinity.com/")
     probe("https://www.nxtinfinity.com/")
