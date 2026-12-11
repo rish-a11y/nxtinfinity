@@ -86,7 +86,7 @@ body:has(.hero) .site-header { position: absolute; inset: 0 0 auto; background: 
 .tier-card--featured { background: var(--color-stone); }
 .tier-intro { min-height: 151px; }
 .tier-audience { color: var(--accent); font-size: 13px; line-height: 1.3; }
-.tier-card h3 { text-wrap: initial; margin-top: 15px; font-size: clamp(28px, 2.85vw, 40px); font-weight: 400; letter-spacing: -.048em; line-height: 1.1; }
+.tier-card :is(h2, h3) { text-wrap: initial; margin-top: 15px; font-size: clamp(28px, 2.85vw, 40px); font-weight: 400; letter-spacing: -.048em; line-height: 1.1; }
 .tier-summary { color: var(--muted); margin-top: 10px; font-size: 15px; line-height: 1.5; }
 .tier-card ul { list-style: none; padding: 12px 0 0; border-top: 1px solid var(--line); margin-block: 17px 24px; font-size: 14px; line-height: 1.45; }
 .tier-card li { padding: 6px 0 6px 14px; position: relative; }
@@ -133,7 +133,7 @@ body:has(.hero) .site-header { position: absolute; inset: 0 0 auto; background: 
 .work-card-content { display: grid; align-content: start; gap: 8px; padding-block: 17px 0; }
 .work-card-caption { display: flex; align-items: start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
 .work-card-caption svg { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 5px; }
-.experience-card h3 { font-size: clamp(25px, 2.8vw, 38px); font-weight: 400; line-height: 1.07; letter-spacing: -.043em; text-wrap: initial; }
+.experience-card :is(h2, h3) { font-size: clamp(25px, 2.8vw, 38px); font-weight: 400; line-height: 1.07; letter-spacing: -.043em; text-wrap: initial; }
 .work-card-field { margin-top: 5px; color: var(--muted); font-size: 13px; }
 .work-card-title { margin-top: 4px; font-size: 16px; line-height: 1.3; font-weight: 500; }
 .work-card-summary { color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 55ch; }
@@ -202,7 +202,7 @@ body:has(.hero) .site-header { position: absolute; inset: 0 0 auto; background: 
 .page-callout { display: flex; align-items: center; justify-content: space-between; gap: 22px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 24px; }
 .page-callout p { max-width: 60ch; color: var(--muted); }
 .page-callout .button { flex-shrink: 0; }
-.page-content h2 { font-weight: 400; font-size: clamp(24px, 3vw, 38px); line-height: 1.1; letter-spacing: -.055em; margin-bottom: 12px; }
+.page-content h2:where(:not(.tier-intro h2, .work-card-caption h2)) { font-weight: 400; font-size: clamp(24px, 3vw, 38px); line-height: 1.1; letter-spacing: -.055em; margin-bottom: 12px; }
 .detail-grid, .assessment-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 54px); }
 .detail-grid section, .assessment-areas section { padding: clamp(20px, 3vw, 35px); background: var(--color-limestone); border-top: 1px solid var(--line); }
 .detail-grid + a { margin-top: 22px; }
@@ -295,3 +295,27 @@ body:has(.hero) .site-header { position: absolute; inset: 0 0 auto; background: 
 
 .pages-contact { padding: clamp(22px, 3.3vw, 44px); border: 1px solid var(--line); }
 .pages-contact p { margin-bottom: 18px; color: var(--muted); }
+
+/* Navigation and buying questions */
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; padding-top: 12px; color: var(--muted); font-size: 14px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs a:hover, .inline-link { text-decoration: underline; text-underline-offset: .19em; }
+.crumbs + .page-intro { padding-top: clamp(26px, 4.5vw, 68px); }
+.inline-link:hover { color: var(--accent); }
+.partner-answer { max-width: 62ch; margin-top: 24px; color: var(--muted); font-size: clamp(18px, 1.55vw, 22px); }
+.proof-grid dd { font-size: clamp(29px, 4.1vw, 64px); }
+.next-step, :is(.detail-grid, .tier-grid, .experience-grid, .assessment-scope) + .case-row { margin-top: clamp(32px, 5vw, 72px); }
+.page-intro h1, .hero h1, .page-content h2, .button { overflow-wrap: anywhere; }
+.page-intro, .hero-copy, .pages-contact { min-width: 0; }
+.button { max-width: 100%; }
+.footer-main nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) {
+  .detail-grid, .assessment-areas { grid-template-columns: minmax(0, 1fr); }
+  .page-intro h1, .case-hero .page-intro h1 { font-size: clamp(32px, 9.8vw, 46px); }
+  .footer-main nav { row-gap: 0; }
+}
+@media (max-width: 365px) {
+  .hero-links { grid-template-columns: 1fr; }
+  .pages-contact { padding: 16px; }
+  .button { gap: 10px; }
+}

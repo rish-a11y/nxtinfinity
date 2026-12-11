@@ -1,0 +1,34 @@
+name: Check static storefront
+on:
+  push:
+    branches: [seo/commerce-discovery]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public responses
+        run: python3 .checks/live.py
+      - name: Build and check production and preview
+        run: |
+          node --check site.js
+          python3 -m compileall -q .checks
+          python3 -m pip install playwright==1.55.0 html5lib==1.1
+          python3 .checks/build.py "$RUNNER_TEMP/site" --production
+          python3 .checks/build.py "$RUNNER_TEMP/preview"
+          python3 .checks/audit.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/preview"
+      - name: Check Schema.org vocabulary
+        run: python3 .checks/vocabulary.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storefront-views
+          path: review/*.jpg
+          retention-days: 5
