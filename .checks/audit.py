@@ -133,8 +133,12 @@ with sync_playwright() as pw:
             assert page.url.endswith("/assessment/#request")
             assert page.locator("a[data-enquiry]").is_visible()
             page.goto(local + "/")
-            page.locator('a[href="experience/questyme/"]').click()
+            page.locator('a.work-card-link[href="experience/questyme/"]').click()
             assert page.url.endswith("/experience/questyme/")
+    page.goto(local + "/")
+    page.locator('a[href="#connect"].button').click()
+    assert page.url.endswith("/#connect")
+    assert page.locator('a[data-enquiry="general"]').is_visible()
     assert not errors, errors
     print("PASS: mobile menu, navigation, assessment request and case links, no failed browser responses")
     browser.close()

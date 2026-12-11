@@ -23,6 +23,24 @@ jobs:
           python3 .checks/build.py "$RUNNER_TEMP/site" --production
           python3 .checks/build.py "$RUNNER_TEMP/preview"
           python3 .checks/audit.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/preview"
+      - name: Inspect public page thumbnails
+        if: always()
+        run: |
+          python3 -m pip install Pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          from base64 import b64encode
+          import io
+          for path in sorted(Path("review").glob("*.jpg")):
+              image = Image.open(path)
+              image.thumbnail((690, 580))
+              buffer = io.BytesIO()
+              image.save(buffer, format="JPEG", quality=60)
+              data = b64encode(buffer.getvalue()).decode()
+              for i in range(0, len(data), 3500):
+                  print("THUMB", path.stem, data[i:i+3500])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
