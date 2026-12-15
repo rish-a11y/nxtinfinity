@@ -312,3 +312,20 @@ body:has(.hero) .site-header { position: absolute; inset: 0 0 auto; background: 
   .proof-grid dd { font-size: clamp(29px, 8.6vw, 39px); }
   .buyer-questions .capabilities-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.feedback-layout { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); }
+.feedback-layout h2 { margin: 0; }
+.feedback-note { margin-top: 18px; color: var(--muted); max-width: 32ch; }
+.feedback-list summary { grid-template-columns: auto 1fr 20px; gap: clamp(14px, 2vw, 32px); padding-block: 20px; line-height: 1.25; letter-spacing: -.025em; }
+.feedback-number { color: var(--muted); font: 13px/1 var(--font-mono); }
+.feedback-list blockquote { margin: 2px 0 26px; max-width: 54ch; font-size: clamp(18px, 1.55vw, 24px); line-height: 1.45; letter-spacing: -.015em; text-wrap: pretty; }
+.feedback-stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 12px 0 32px; gap: 18px; }
+.feedback-stats dd { font-size: clamp(34px, 3.4vw, 52px); }
+@media (max-width: 760px) {
+  .feedback-layout { grid-template-columns: minmax(0, 1fr); }
+  .feedback-note { margin-top: 12px; max-width: none; }
+  .feedback-list summary { padding-block: 16px; }
+  .feedback-stats { gap: 10px; }
+  .feedback-stats dd { font-size: clamp(24px, 7vw, 36px); }
+  .feedback-stats dt { font-size: 12px; overflow-wrap: anywhere; }
+}
