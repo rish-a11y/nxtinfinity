@@ -1,0 +1,62 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/index.html'
+      - 'index.html'
+      - 'sitemap.xml'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Notify IndexNow after public pages are available
+        env:
+          BEFORE: ${{ github.event.before }}
+        shell: python
+        run: |
+          import json, os, pathlib, re, subprocess, time, urllib.request, xml.etree.ElementTree as ET
+          host = 'nxtinfinity.com'
+          root = 'https://' + host + '/'
+          key, = [p.stem for p in pathlib.Path('.').glob('*.txt') if re.fullmatch('[a-f0-9]{32}', p.stem) and p.read_text().strip() == p.stem]
+          def sitemap(data):
+              return {n.text for n in ET.fromstring(data).findall('.//{*}loc') if n.text.startswith(root)}
+          current = sitemap(pathlib.Path('sitemap.xml').read_bytes())
+          before = os.getenv('BEFORE')
+          urls = current
+          if before and re.fullmatch('[a-f0-9]{40}', before) and before != '0'*40:
+              def git(*cmd):
+                  return subprocess.check_output(['git', *cmd])
+              paths = git('diff', '--name-only', before, 'HEAD').decode().splitlines()
+              if '.github/workflows/indexnow.yml' not in paths:
+                  previous = sitemap(git('show', before + ':sitemap.xml'))
+                  urls = (current ^ previous) | {url for url in current if url[len(root):] + 'index.html' in paths}
+          if not urls:
+              print('No indexable pages changed')
+              raise SystemExit(0)
+          time.sleep(60)
+          for attempt in range(15):
+              try:
+                  with urllib.request.urlopen(root + key + '.txt', timeout=10) as response:
+                      if response.read().decode().strip() == key:
+                          break
+              except OSError:
+                  pass
+              time.sleep(15)
+          else:
+              raise RuntimeError('IndexNow key is not live')
+          payload = json.dumps({'host': host, 'key': key, 'urlList': sorted(urls)}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print('IndexNow HTTP', response.status, 'for', len(urls), 'URLs')
+              if response.status not in (200, 202):
+                  raise RuntimeError('Unexpected IndexNow response')
