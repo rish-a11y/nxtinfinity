@@ -13,7 +13,7 @@ document.querySelector('.site-header').addEventListener('keydown', (event) => {
 
 // Opt-in Google Analytics. Keep enquiry details out of telemetry.
 (() => {
-  const id = ''; // Enable only after assigning the NXT Infinity GA4 web stream.
+  const id = 'G-D4GJRB9RQC';
   if (!/^G-[A-Z0-9]+$/.test(id)) return;
   const preference = 'nxt-analytics-v1';
   const saved = () => {
